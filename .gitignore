@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+*.local
+
+# Generated video, PDF & raw source archives (keep git repo lightweight)
+*.mp4
+*.pdf
+صور الشركة/
+لوكو.jpg
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
