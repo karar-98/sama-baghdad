@@ -111,7 +111,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           </div>
 
           {/* Filter Tabs */}
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-1.5 sm:mt-8 sm:gap-2">
             {CATEGORY_LABELS.map((cat) => {
               const active = activeCategory === cat.id;
               const count =
@@ -127,7 +127,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                     setActiveCategory(cat.id);
                     setLightboxIndex(null);
                   }}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-extrabold transition-all sm:text-sm ${
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-all sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-2.5 sm:text-sm ${
                     active
                       ? 'bg-[#0EA5E9] text-white shadow-md shadow-sky-500/25'
                       : 'border border-slate-200 bg-white text-slate-700 hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700'
@@ -299,16 +299,16 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900 text-white shadow-2xl"
+            className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 text-white shadow-2xl sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-              <div className="flex items-center gap-2.5">
-                <span className="rounded-full bg-sky-500/20 px-3 py-1 text-xs font-extrabold text-sky-300">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-3 sm:px-5 sm:py-3.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="truncate rounded-full bg-sky-500/20 px-3 py-1 text-xs font-extrabold text-sky-300">
                   {getCategoryLabel(activePhoto.category)}
                 </span>
-                <span className="text-xs font-bold text-slate-400">
+                <span className="shrink-0 text-xs font-bold text-slate-400">
                   {lightboxIndex + 1} / {filteredItems.length}
                 </span>
               </div>
@@ -317,7 +317,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="إغلاق المعاينة"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -328,7 +328,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
               <img
                 src={activePhoto.image}
                 alt={activePhoto.title}
-                className="max-h-[64vh] w-auto max-w-full rounded-2xl object-contain"
+                className="max-h-[55dvh] w-auto max-w-full rounded-xl object-contain sm:max-h-[65dvh] sm:rounded-2xl"
               />
 
               {filteredItems.length > 1 && (
@@ -342,9 +342,9 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                       )
                     }
                     aria-label="الصورة السابقة"
-                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600"
+                    className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600 sm:right-3 sm:h-11 sm:w-11"
                   >
-                    <ChevronRight className="h-6 w-6" />
+                    <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
                   <button
                     type="button"
@@ -352,9 +352,9 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
                       setLightboxIndex((lightboxIndex + 1) % filteredItems.length)
                     }
                     aria-label="الصورة التالية"
-                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600"
+                    className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600 sm:left-3 sm:h-11 sm:w-11"
                   >
-                    <ChevronLeft className="h-6 w-6" />
+                    <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
                 </>
               )}

@@ -144,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pb-20 pt-6 text-center text-xs text-slate-500 sm:flex-row sm:pb-2 sm:pl-20">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pb-28 pt-6 text-center text-xs text-slate-500 sm:mt-12 sm:flex-row sm:pb-6 sm:pl-24">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <p>
               © {new Date().getFullYear()} {footer.copyrightText}

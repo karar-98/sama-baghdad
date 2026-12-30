@@ -23,7 +23,7 @@ export const Testimonials: React.FC = () => {
       : testimonialsSection.items.filter((item) => item.service === filterService);
 
   return (
-    <section id="testimonials" className="bg-slate-50/80 py-20 sm:py-24">
+    <section id="testimonials" className="bg-slate-50/80 py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50/90 px-4 py-1.5 text-xs font-extrabold text-amber-700 sm:text-sm">

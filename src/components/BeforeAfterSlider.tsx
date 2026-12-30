@@ -70,7 +70,7 @@ export const BeforeAfterSlider: React.FC = () => {
   if (!activeItem) return null;
 
   return (
-    <section id="before-after" className="bg-white py-20 sm:py-24">
+    <section id="before-after" className="bg-white py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
@@ -91,7 +91,7 @@ export const BeforeAfterSlider: React.FC = () => {
         </RevealOnScroll>
 
         {/* Category Selector Tabs */}
-        <RevealOnScroll delayMs={100} className="mt-10 flex flex-wrap justify-center gap-2.5">
+        <RevealOnScroll delayMs={100} className="mt-8 flex flex-wrap justify-center gap-2 sm:mt-10 sm:gap-2.5">
           {items.map((item, idx) => {
             const isSelected = idx === activeIndex;
             return (
@@ -99,7 +99,7 @@ export const BeforeAfterSlider: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectTab(idx)}
-                className={`cursor-pointer rounded-2xl px-5 py-2.5 text-sm font-extrabold transition-all duration-200 ${
+                className={`cursor-pointer rounded-2xl px-3.5 py-2 text-xs font-extrabold transition-all duration-200 sm:px-5 sm:py-2.5 sm:text-sm ${
                   isSelected
                     ? 'bg-[#0EA5E9] text-white shadow-md shadow-sky-500/25'
                     : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700'
@@ -144,7 +144,7 @@ export const BeforeAfterSlider: React.FC = () => {
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               onKeyDown={handleKeyDown}
-              className="relative aspect-[16/10] w-full touch-none select-none overflow-hidden rounded-2xl bg-slate-200 shadow-inner focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 sm:aspect-[16/9]"
+              className="relative aspect-[4/3] w-full touch-none select-none overflow-hidden rounded-2xl bg-slate-200 shadow-inner focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 sm:aspect-[16/10] lg:aspect-[16/9]"
               style={{ cursor: isDragging ? 'grabbing' : 'ew-resize' }}
             >
               {/* Base Layer: AFTER (Clean) */}
@@ -173,7 +173,7 @@ export const BeforeAfterSlider: React.FC = () => {
               {/* Labels */}
               <div
                 dir="rtl"
-                className={`pointer-events-none absolute left-4 top-4 z-10 rounded-full bg-slate-900/80 px-4 py-1.5 text-xs font-extrabold text-white shadow-md backdrop-blur-md transition-opacity duration-200 sm:text-sm ${
+                className={`pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-slate-900/80 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-md backdrop-blur-md transition-opacity duration-200 sm:left-4 sm:top-4 sm:px-4 sm:py-1.5 sm:text-sm ${
                   sliderPos < 18 ? 'opacity-0' : 'opacity-100'
                 }`}
               >
@@ -182,11 +182,11 @@ export const BeforeAfterSlider: React.FC = () => {
 
               <div
                 dir="rtl"
-                className={`pointer-events-none absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#059669]/90 px-4 py-1.5 text-xs font-extrabold text-white shadow-md backdrop-blur-md transition-opacity duration-200 sm:text-sm ${
+                className={`pointer-events-none absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-[#059669]/90 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-md backdrop-blur-md transition-opacity duration-200 sm:right-4 sm:top-4 sm:gap-1.5 sm:px-4 sm:py-1.5 sm:text-sm ${
                   sliderPos > 82 ? 'opacity-0' : 'opacity-100'
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 <span>{activeItem.afterLabel}</span>
               </div>
 
@@ -197,11 +197,11 @@ export const BeforeAfterSlider: React.FC = () => {
               >
                 <div className="h-full w-0.5 bg-white shadow-[0_0_12px_rgba(14,165,233,0.9)]" />
                 <div
-                  className={`absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-[#0EA5E9] text-white shadow-xl transition-transform duration-150 ${
+                  className={`absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-[#0EA5E9] text-white shadow-xl transition-transform duration-150 sm:h-12 sm:w-12 sm:border-4 ${
                     isDragging ? 'scale-110 bg-sky-600' : 'scale-100'
                   }`}
                 >
-                  <MoveHorizontal className="h-5 w-5" />
+                  <MoveHorizontal className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
               </div>
             </div>

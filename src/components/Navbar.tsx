@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           : 'border-b border-slate-100 bg-white/90 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
         {/* Brand Logo */}
         <a
           href="#hero"
@@ -93,14 +93,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             e.preventDefault();
             onNavigatePage('home');
           }}
-          className="group min-w-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 lg:shrink-0"
+          className="group min-w-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 xl:shrink-0"
           aria-label={`الانتقال إلى الصفحة الرئيسية لشركة ${brand.name}`}
         >
           <Logo variant="light" />
         </a>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden items-center gap-0.5 xl:gap-1 lg:flex" aria-label="التنقل الرئيسي">
+        {/* Desktop Nav Links (shown from xl to prevent crowding on tablets) */}
+        <nav className="hidden items-center gap-0.5 xl:flex xl:gap-1" aria-label="التنقل الرئيسي">
           {navLinks.map((link) => {
             const isActive = isLinkActive(link);
             return (
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link)}
-                className={`relative whitespace-nowrap rounded-xl px-2 py-2 text-xs font-bold transition-colors duration-200 xl:px-3 xl:text-sm ${
+                className={`relative whitespace-nowrap rounded-xl px-2.5 py-2 text-xs font-bold transition-colors duration-200 xl:px-3 xl:text-[13px] 2xl:text-sm ${
                   isActive
                     ? 'bg-sky-50 text-sky-600'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-sky-600'
@@ -116,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 {link.label}
                 {isActive && (
-                  <span className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-sky-500 xl:inset-x-3" />
+                  <span className="absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-sky-500 xl:inset-x-3" />
                 )}
               </a>
             );
@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
           <a
             href={`tel:${brand.phoneHref}`}
             className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-bold text-slate-700 transition-all hover:border-sky-200 hover:bg-sky-50/70 hover:text-sky-700"
@@ -143,21 +143,29 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
 
-        {/* Mobile Actions */}
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        {/* Mobile & Tablet Actions */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:hidden">
+          <a
+            href={`tel:${brand.phoneHref}`}
+            className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700 sm:inline-flex md:text-sm"
+          >
+            <Phone className="h-3.5 w-3.5 shrink-0 text-sky-500 md:h-4 md:w-4" />
+            <span dir="ltr">{brand.phoneDisplay}</span>
+          </a>
+
           <button
             type="button"
             onClick={onBookNowClick}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#059669] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#047857]"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#059669] px-2.5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#047857] sm:px-3.5 sm:text-sm"
           >
-            <CalendarCheck2 className="h-3.5 w-3.5 shrink-0" />
+            <CalendarCheck2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
             <span>{brand.navCtaText}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-sky-50 hover:text-sky-600"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-sky-50 hover:text-sky-600 sm:h-10 sm:w-10"
             aria-label={mobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
             aria-expanded={mobileMenuOpen}
           >
@@ -166,10 +174,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Dropdown Drawer */}
+      {/* Mobile & Tablet Dropdown Drawer */}
       <div
-        className={`overflow-hidden border-t border-sky-100 bg-white transition-all duration-300 lg:hidden ${
-          mobileMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 border-t-0 opacity-0'
+        className={`border-t border-sky-100 bg-white transition-all duration-300 xl:hidden ${
+          mobileMenuOpen
+            ? 'max-h-[calc(100dvh-4.25rem)] overflow-y-auto opacity-100'
+            : 'max-h-0 overflow-hidden border-t-0 opacity-0'
         }`}
       >
         <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="قائمة الجوال">

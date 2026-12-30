@@ -76,7 +76,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* Management / Director Message */}
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 rounded-[2rem] border border-sky-100 bg-slate-50/60 p-6 shadow-sm sm:p-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-[1.75rem] border border-sky-100 bg-slate-50/60 p-5 shadow-sm sm:gap-10 sm:rounded-[2rem] sm:p-8 lg:grid-cols-12 lg:p-10">
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-3xl border border-sky-100 bg-white p-2 shadow-xl shadow-sky-900/10">
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">

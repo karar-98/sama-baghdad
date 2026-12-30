@@ -29,7 +29,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-white pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
+      className="relative overflow-hidden bg-white pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-16"
     >
       {/* Subtle Clean Background Wash */}
       <div
@@ -46,16 +46,16 @@ export const Hero: React.FC = () => {
           {/* Right Column: Copy & CTAs (RTL First) */}
           <div className="lg:col-span-6">
             {/* Location & Availability Pill */}
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-200/80 bg-sky-50/90 px-4 py-1.5 text-xs font-bold text-sky-700 shadow-xs sm:text-sm">
-              <span className="relative flex h-2.5 w-2.5">
+            <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-2xl border border-sky-200/80 bg-sky-50/90 px-3.5 py-1.5 text-[11px] font-bold leading-snug text-sky-700 shadow-xs sm:mb-6 sm:gap-2.5 sm:rounded-full sm:px-4 sm:text-sm">
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky-500" />
               </span>
-              <span>{hero.locationBadge}</span>
+              <span className="min-w-0">{hero.locationBadge}</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl font-black leading-[1.32] tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] xl:text-5xl">
+            <h1 className="text-[1.75rem] font-black leading-[1.32] tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] xl:text-5xl">
               {hero.headlinePrefix}{' '}
               <span className="relative inline-block text-[#0EA5E9]">
                 {hero.headlineHighlight}
@@ -137,14 +137,14 @@ export const Hero: React.FC = () => {
                     className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent"
                   />
 
-                  <div className="absolute bottom-4 right-4 left-4 flex flex-wrap items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-2 rounded-xl bg-white/95 px-3.5 py-2 text-xs font-extrabold text-slate-800 shadow-md backdrop-blur-md">
-                      <Sparkles className="h-4 w-4 text-sky-500" />
-                      <span>{hero.imageCaption}</span>
+                  <div className="absolute bottom-2.5 right-2.5 left-2.5 flex flex-wrap items-center justify-between gap-1.5 sm:bottom-4 sm:right-4 sm:left-4 sm:gap-2">
+                    <div className="inline-flex max-w-full items-center gap-1.5 rounded-xl bg-white/95 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-800 shadow-md backdrop-blur-md sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs">
+                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-sky-500 sm:h-4 sm:w-4" />
+                      <span className="truncate">{hero.imageCaption}</span>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 rounded-xl bg-slate-900/80 px-3 py-2 text-xs font-bold text-white backdrop-blur-md">
-                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                    <div className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md sm:px-3 sm:py-2 sm:text-xs">
+                      <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400 sm:h-3.5 sm:w-3.5" />
                       <span>{hero.ratingBadge}</span>
                     </div>
                   </div>

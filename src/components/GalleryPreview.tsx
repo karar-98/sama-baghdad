@@ -26,7 +26,7 @@ export const GalleryPreview: React.FC<GalleryPreviewProps> = ({
     featured.length >= 6 ? featured : gallerySection.items.slice(0, 6);
 
   return (
-    <section id="gallery-preview" className="bg-slate-50/75 py-20 sm:py-24">
+    <section id="gallery-preview" className="bg-slate-50/75 py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

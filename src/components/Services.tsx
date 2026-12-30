@@ -33,7 +33,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForBooking })
   };
 
   return (
-    <section id="services" className="bg-slate-50/75 py-20 sm:py-24">
+    <section id="services" className="bg-slate-50/75 py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
@@ -118,12 +118,12 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForBooking })
                     )}
 
                     {/* Card CTA Footer */}
-                    <div className="mt-7 flex flex-col gap-2.5 pt-2 sm:flex-row">
+                    <div className="mt-6 flex flex-col gap-2.5 pt-2 sm:mt-7 xl:flex-row">
                       <a
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#059669] px-5 py-3.5 text-sm font-extrabold text-white shadow-md shadow-emerald-600/15 transition-all duration-200 hover:bg-[#047857] hover:shadow-lg hover:shadow-emerald-600/20"
+                        className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#059669] px-4 py-3 text-sm font-extrabold text-white shadow-md shadow-emerald-600/15 transition-all duration-200 hover:bg-[#047857] hover:shadow-lg hover:shadow-emerald-600/20 sm:px-5 sm:py-3.5"
                       >
                         <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         <span>{servicesSection.whatsappBtnText}</span>
@@ -134,10 +134,10 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForBooking })
                         onClick={() =>
                           onSelectServiceForBooking(service.shortTitle || service.title)
                         }
-                        className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-sky-200 bg-sky-50/70 px-4 py-3.5 text-sm font-bold text-sky-700 transition-colors hover:border-sky-300 hover:bg-sky-100"
+                        className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-sky-200 bg-sky-50/70 px-4 py-3 text-sm font-bold text-sky-700 transition-colors hover:border-sky-300 hover:bg-sky-100 sm:py-3.5"
                         title="اختيار الخدمة في نموذج الحجز السريع"
                       >
-                        <CalendarPlus className="h-4 w-4" />
+                        <CalendarPlus className="h-4 w-4 shrink-0" />
                         <span>{servicesSection.quickBookBtnText}</span>
                       </button>
                     </div>

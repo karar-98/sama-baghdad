@@ -15,12 +15,14 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    overflow-x: clip;
   }
 
   body {
     background-color: #ffffff;
     color: #0f172a;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   p,

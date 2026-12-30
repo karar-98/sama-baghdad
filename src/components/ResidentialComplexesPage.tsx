@@ -108,31 +108,31 @@ export const ResidentialComplexesPage: React.FC<ResidentialComplexesPageProps> =
                 {residentialComplexesSection.subtitle}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#059669] px-6 py-3.5 text-sm font-extrabold text-white shadow-md shadow-emerald-600/20 transition-all hover:-translate-y-0.5 hover:bg-[#047857]"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#059669] px-6 py-3.5 text-sm font-extrabold text-white shadow-md shadow-emerald-600/20 transition-all hover:-translate-y-0.5 hover:bg-[#047857]"
                 >
-                  <WhatsAppIcon className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
                   <span>{residentialComplexesSection.ctaButtonText}</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={onBookComplexes}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-sky-200 bg-white px-5 py-3.5 text-sm font-extrabold text-sky-700 shadow-xs transition-colors hover:bg-sky-50"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-sky-200 bg-white px-5 py-3.5 text-sm font-extrabold text-sky-700 shadow-xs transition-colors hover:bg-sky-50"
                 >
-                  <CalendarCheck2 className="h-4 w-4" />
+                  <CalendarCheck2 className="h-4 w-4 shrink-0" />
                   <span>حجز معاينة سريعة</span>
                 </button>
 
                 <a
                   href={`tel:${brand.phoneHref}`}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-extrabold text-slate-700 transition-colors hover:border-sky-200 hover:bg-sky-50/70"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-extrabold text-slate-700 transition-colors hover:border-sky-200 hover:bg-sky-50/70"
                 >
-                  <Phone className="h-4 w-4 text-sky-500" />
+                  <Phone className="h-4 w-4 shrink-0 text-sky-500" />
                   <span dir="ltr">{brand.phoneDisplay}</span>
                 </a>
               </div>
@@ -469,15 +469,15 @@ export const ResidentialComplexesPage: React.FC<ResidentialComplexesPageProps> =
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900 text-white shadow-2xl"
+            className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 text-white shadow-2xl sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-              <div className="flex items-center gap-2.5">
-                <span className="rounded-full bg-sky-500/20 px-3 py-1 text-xs font-extrabold text-sky-300">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-3 sm:px-5 sm:py-3.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <span className="truncate rounded-full bg-sky-500/20 px-3 py-1 text-xs font-extrabold text-sky-300">
                   {residentialComplexesSection.featuredProjectTitle}
                 </span>
-                <span className="text-xs font-bold text-slate-400">
+                <span className="shrink-0 text-xs font-bold text-slate-400">
                   {lightboxIndex + 1} / {projectPhotos.length}
                 </span>
               </div>
@@ -486,7 +486,7 @@ export const ResidentialComplexesPage: React.FC<ResidentialComplexesPageProps> =
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="إغلاق المعاينة"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/20"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -496,7 +496,7 @@ export const ResidentialComplexesPage: React.FC<ResidentialComplexesPageProps> =
               <img
                 src={activePhoto.image}
                 alt={activePhoto.title}
-                className="max-h-[65vh] w-auto max-w-full rounded-2xl object-contain"
+                className="max-h-[55dvh] w-auto max-w-full rounded-xl object-contain sm:max-h-[65dvh] sm:rounded-2xl"
               />
 
               {projectPhotos.length > 1 && (
@@ -509,9 +509,9 @@ export const ResidentialComplexesPage: React.FC<ResidentialComplexesPageProps> =
                       )
                     }
                     aria-label="الصورة السابقة"
-                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600"
+                    className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600 sm:right-3 sm:h-11 sm:w-11"
                   >
-                    <ChevronRight className="h-6 w-6" />
+                    <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
                   <button
                     type="button"
@@ -519,9 +519,9 @@ export const ResidentialComplexesPage: React.FC<ResidentialComplexesPageProps> =
                       setLightboxIndex((lightboxIndex + 1) % projectPhotos.length)
                     }
                     aria-label="الصورة التالية"
-                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600"
+                    className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/80 text-white ring-1 ring-white/20 hover:bg-sky-600 sm:left-3 sm:h-11 sm:w-11"
                   >
-                    <ChevronLeft className="h-6 w-6" />
+                    <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
                   </button>
                 </>
               )}

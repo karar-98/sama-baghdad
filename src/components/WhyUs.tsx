@@ -23,7 +23,7 @@ export const WhyUs: React.FC = () => {
   };
 
   return (
-    <section id="why-us" className="bg-white py-20 sm:py-24">
+    <section id="why-us" className="bg-white py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-extrabold text-sky-600 sm:text-sm">

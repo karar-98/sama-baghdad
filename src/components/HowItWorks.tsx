@@ -23,7 +23,7 @@ export const HowItWorks: React.FC = () => {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden bg-gradient-to-b from-sky-50/75 via-sky-50/40 to-white py-20 sm:py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-sky-50/75 via-sky-50/40 to-white py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
@@ -50,8 +50,8 @@ export const HowItWorks: React.FC = () => {
 
           {howItWorksSection.items.map((step, index) => (
             <RevealOnScroll key={step.id} delayMs={index * 110}>
-              <div className="group relative flex h-full flex-col items-center rounded-3xl border border-sky-100/90 bg-white p-7 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-200 hover:shadow-xl hover:shadow-sky-900/10">
-                <span className="absolute left-6 top-6 rounded-full bg-sky-50 px-3 py-1 text-xs font-black tracking-wider text-sky-600 ring-1 ring-sky-100">
+              <div className="group relative flex h-full flex-col items-center rounded-3xl border border-sky-100/90 bg-white p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-200 hover:shadow-xl hover:shadow-sky-900/10 lg:p-7">
+                <span className="mb-3 rounded-full bg-sky-50 px-3 py-1 text-xs font-black tracking-wider text-sky-600 ring-1 ring-sky-100 lg:absolute lg:left-6 lg:top-6 lg:mb-0">
                   خطوة {step.number}
                 </span>
 

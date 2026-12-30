@@ -150,7 +150,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
   };
 
   return (
-    <section id="contact" className="bg-white py-20 sm:py-24">
+    <section id="contact" className="bg-white py-14 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-extrabold text-emerald-700 sm:text-sm">
@@ -173,7 +173,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
           <RevealOnScroll className="lg:col-span-7">
             <div
               id="booking"
-              className="rounded-[2rem] border border-sky-100 bg-white p-6 shadow-xl shadow-sky-950/5 sm:p-9"
+              className="rounded-[1.75rem] border border-sky-100 bg-white p-5 shadow-xl shadow-sky-950/5 sm:rounded-[2rem] sm:p-8 lg:p-9"
             >
               <div className="mb-6 flex items-center justify-between border-b border-slate-100 pb-5">
                 <div>
@@ -209,7 +209,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                       }}
                       placeholder="مثال: أحمد العبيدي"
-                      className={`w-full rounded-2xl border bg-slate-50/70 px-4 py-3.5 text-sm font-medium text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                      className={`w-full rounded-2xl border bg-slate-50/70 px-4 py-3.5 text-base font-medium text-slate-900 outline-none transition-all sm:text-sm placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                         errors.name
                           ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
                           : 'border-slate-200 focus:border-sky-400 focus:ring-sky-100'
@@ -238,7 +238,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                       }}
                       placeholder="07718444470"
-                      className={`w-full rounded-2xl border bg-slate-50/70 px-4 py-3.5 text-right text-sm font-medium text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                      className={`w-full rounded-2xl border bg-slate-50/70 px-4 py-3.5 text-right text-base font-medium text-slate-900 outline-none transition-all sm:text-sm placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                         errors.phone
                           ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
                           : 'border-slate-200 focus:border-sky-400 focus:ring-sky-100'
@@ -266,7 +266,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         setArea(e.target.value);
                         if (errors.area) setErrors((prev) => ({ ...prev, area: undefined }));
                       }}
-                      className="w-full cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
+                      className="w-full cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-base font-medium text-slate-900 outline-none transition-all sm:text-sm focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
                     >
                       {brand.baghdadAreas.map((baghdadArea) => (
                         <option key={baghdadArea} value={baghdadArea}>
@@ -288,7 +288,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       id="booking-time"
                       value={preferredTime}
                       onChange={(e) => setPreferredTime(e.target.value)}
-                      className="w-full cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
+                      className="w-full cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-base font-medium text-slate-900 outline-none transition-all sm:text-sm focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
                     >
                       {brand.preferredTimes.map((timeOption) => (
                         <option key={timeOption} value={timeOption}>
@@ -318,7 +318,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         }
                       }}
                       placeholder="مثال: حي الغدير، طريق طويريج..."
-                      className={`w-full rounded-2xl border bg-slate-50/70 px-4 py-3.5 text-sm font-medium text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                      className={`w-full rounded-2xl border bg-slate-50/70 px-4 py-3.5 text-base font-medium text-slate-900 outline-none transition-all sm:text-sm placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                         errors.customArea
                           ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
                           : 'border-slate-200 focus:border-sky-400 focus:ring-sky-100'
@@ -344,7 +344,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     id="booking-service"
                     value={selectedService}
                     onChange={(e) => onServiceChange(e.target.value)}
-                    className="w-full cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-medium text-slate-900 outline-none transition-all focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
+                    className="w-full cursor-pointer rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-base font-medium text-slate-900 outline-none transition-all sm:text-sm focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
                   >
                     {serviceOptions.map((option) => (
                       <option key={option} value={option}>
@@ -368,7 +368,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="مثال: عدد الزوالي أو الكنبات، أو وجود بقع معينة تحتاج عناية خاصة..."
-                    className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
+                    className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base font-medium text-slate-900 outline-none transition-all sm:text-sm placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:ring-4 focus:ring-sky-100"
                   />
                 </div>
 
@@ -424,7 +424,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     </div>
                   </div>
 
-                  <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-emerald-100 bg-white/90 p-3.5 font-sans text-xs leading-relaxed text-slate-700">
+                  <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-emerald-100 bg-white/90 p-3.5 font-sans text-xs leading-relaxed text-slate-700">
                     {generatedPreview.message}
                   </pre>
                 </div>
@@ -434,7 +434,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
           {/* Contact Info & Coverage Card */}
           <RevealOnScroll delayMs={120} className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 p-7 text-white shadow-2xl shadow-sky-950/20 sm:p-9">
+            <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 p-5 text-white shadow-2xl shadow-sky-950/20 sm:rounded-[2rem] sm:p-8 lg:p-9">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-sky-500/20 blur-3xl"
@@ -468,7 +468,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       <p className="text-xs font-medium text-sky-200">
                         الاتصال الهاتفي المباشر
                       </p>
-                      <p dir="ltr" className="mt-0.5 text-lg font-black tracking-wide text-white">
+                      <p dir="ltr" className="mt-0.5 text-base font-black tracking-wide text-white sm:text-lg">
                         {brand.phoneDisplay}
                       </p>
                     </div>
@@ -494,13 +494,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/30">
                       <MapPin className="h-5 w-5" />
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="min-w-0 space-y-1.5">
                       <p className="text-xs font-medium text-sky-200">فروع وعناوين الشركة</p>
-                      <p className="text-sm font-extrabold leading-relaxed text-white">
+                      <p className="break-words text-sm font-extrabold leading-relaxed text-white">
                         <span className="text-sky-300">الموقع الأول:</span> {brand.address}
                       </p>
                       {brand.secondaryAddress && (
-                        <p className="text-sm font-extrabold leading-relaxed text-white">
+                        <p className="break-words text-sm font-extrabold leading-relaxed text-white">
                           <span className="text-emerald-300">الموقع الثاني:</span>{' '}
                           {brand.secondaryAddress}
                         </p>

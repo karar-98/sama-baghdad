@@ -22,9 +22,9 @@ export const Logo: React.FC<LogoProps> = ({
   const restWords = nameWords.slice(1).join(' ');
 
   return (
-    <div className={`inline-flex max-w-full min-w-0 items-center gap-2.5 select-none sm:gap-3 ${className}`}>
+    <div className={`inline-flex max-w-full min-w-0 items-center gap-2 select-none sm:gap-2.5 lg:gap-3 ${className}`}>
       <div
-        className={`relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl transition-transform duration-300 group-hover:scale-105 ${
+        className={`relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11 sm:rounded-2xl lg:h-12 lg:w-12 ${
           isDarkSurface
             ? 'bg-sky-500/15 ring-1 ring-sky-400/30'
             : 'bg-gradient-to-br from-sky-50 to-sky-100/80 ring-1 ring-sky-200/80 shadow-sm shadow-sky-100'
@@ -124,7 +124,7 @@ export const Logo: React.FC<LogoProps> = ({
 
       <div className="flex min-w-0 flex-col leading-tight">
         <span
-          className={`text-xl font-extrabold tracking-tight ${
+          className={`whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg lg:text-xl ${
             isDarkSurface ? 'text-white' : 'text-slate-900'
           }`}
         >
@@ -133,7 +133,7 @@ export const Logo: React.FC<LogoProps> = ({
         </span>
         {showSubtitle && brand.subtitle && (
           <span
-            className={`text-[11px] font-medium ${
+            className={`truncate text-[10px] font-medium sm:text-[11px] ${
               isDarkSurface ? 'text-slate-300' : 'text-slate-500'
             }`}
           >
